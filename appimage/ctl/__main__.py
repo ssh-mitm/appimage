@@ -4,7 +4,7 @@
 import argparse
 import logging
 import os
-import subprocess  # nosec B404
+import subprocess
 import sys
 from pathlib import Path
 from typing import Final
@@ -407,7 +407,7 @@ def _ensure_reproducible_process_env(config: BuildConfig) -> None:
     if all(os.environ.get(k) == v for k, v in _REPRODUCIBLE_PROCESS_ENV.items()):
         return
     env = {**os.environ, **_REPRODUCIBLE_PROCESS_ENV}
-    os.execve(  # noqa: S606  # nosec B606
+    os.execve(  # noqa: S606
         sys.executable,
         [sys.executable, *sys.argv],
         env,

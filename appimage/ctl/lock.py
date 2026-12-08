@@ -4,7 +4,7 @@
 import logging
 import re
 import shutil
-import subprocess  # nosec B404
+import subprocess
 import tomllib
 from pathlib import Path
 from typing import Final
@@ -57,7 +57,7 @@ def _run_pip_lock(
         cmd += ["--uploaded-prior-to", uploaded_prior_to]
 
     _log.info("Generating %s...", output_path)
-    subprocess.run(  # noqa: S603  # nosec B603
+    subprocess.run(  # noqa: S603
         cmd,
         cwd=project_root,
         env=_isolated_subprocess_env(),

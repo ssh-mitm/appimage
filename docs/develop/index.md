@@ -18,7 +18,7 @@ hatch run lint:check   # creates the lint env on first run
 
 ```bash
 hatch run test:run     # pytest tests/
-hatch run lint:check   # pytest + black + bandit + ruff + flake8 + pylint + mypy
+hatch run lint:check   # pytest + ruff format + ruff + pylint + mypy
 ```
 
 `lint:check` is what CI runs (`hatch run +py=<version> lint:check` across

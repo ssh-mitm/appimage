@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Development lint checks: `ruff format` replaces black, and ruff's flake8 and bandit rules replace flake8 and bandit (pylint and mypy stay)
+
 ### Security
 
 - GitHub Actions dependencies are locked in `.github/workflows/actions.lock` (`gh actions-lock`)

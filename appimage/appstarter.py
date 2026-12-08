@@ -371,7 +371,7 @@ class AppStarter:
         if self.subprocess_args and len(self.subprocess_args) > 1:
             args.extend(self.subprocess_args[1:])
         self._debug(f"start_interpreter: exec {args!r}")
-        os.execvp(  # nosec # noqa: S606 # Starting a process without a shell
+        os.execvp(  # noqa: S606 # Starting a process without a shell
             self.python_path,
             args,
         )

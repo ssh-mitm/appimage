@@ -10,7 +10,7 @@ import logging
 import os
 import platform
 import shutil
-import subprocess  # nosec B404
+import subprocess
 import tempfile
 import tomllib
 import urllib.request
@@ -116,7 +116,7 @@ def _run_hook(script: str, project_root: Path, appdir: Path) -> None:
 
     """
     env = {**_isolated_subprocess_env(), "APPDIR": str(appdir)}
-    subprocess.run(  # noqa: S603  # nosec B603
+    subprocess.run(  # noqa: S603
         [str(project_root / script)],
         cwd=project_root,
         env=env,
@@ -229,7 +229,7 @@ def _install_from_pylock(
         "Installing project (unverified, own source): %s",
         " ".join(resolved.local_install_targets),
     )
-    subprocess.run(  # noqa: S603  # nosec B603
+    subprocess.run(  # noqa: S603
         [
             str(python_bin),
             "-m",
@@ -246,7 +246,7 @@ def _install_from_pylock(
     )
 
     _log.info("Installing dependencies (hash-verified): %s", pylock_path)
-    subprocess.run(  # noqa: S603  # nosec B603
+    subprocess.run(  # noqa: S603
         [
             str(python_bin),
             "-m",
@@ -280,7 +280,7 @@ def _resolve_appimage_pin_sha256(pin: str, *, strict: bool) -> str | None:
             url,
             headers={"Accept": "application/json"},
         )
-        with urllib.request.urlopen(req) as resp:  # noqa: S310  # nosec B310
+        with urllib.request.urlopen(req) as resp:  # noqa: S310
             data: dict[str, object] = json.loads(resp.read())
         urls: list[dict[str, object]] = data.get("urls", [])  # type: ignore[assignment]
         for file_info in urls:
@@ -396,7 +396,7 @@ def _install_hashed_requirement(
             requirement,
             sha256,
         )
-        subprocess.run(  # noqa: S603  # nosec B603
+        subprocess.run(  # noqa: S603
             [
                 str(python_bin),
                 "-m",
@@ -448,7 +448,7 @@ def _install_targets(
         targets = [t for t in targets if t != resolved.appimage_pin]
 
     _log.info("Installing packages: %s", " ".join(targets))
-    subprocess.run(  # noqa: S603  # nosec B603
+    subprocess.run(  # noqa: S603
         [
             str(python_bin),
             "-m",
@@ -531,7 +531,7 @@ def _compile_pyc(resolved: _ResolvedBuild, appdir: Path) -> None:
         appdir / "python" / "lib" / f"python{resolved.python}" / "site-packages"
     )
     _log.info("Compiling bytecode (hash-based, reproducible)...")
-    subprocess.run(  # noqa: S603  # nosec B603
+    subprocess.run(  # noqa: S603
         [
             str(python_bin),
             "-m",

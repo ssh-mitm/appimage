@@ -4,7 +4,7 @@
 import logging
 import re
 import shutil
-import subprocess  # nosec B404
+import subprocess
 import tarfile
 from pathlib import Path
 from typing import Final
@@ -96,7 +96,7 @@ def _resolve_python_url(
 
     release = _github_api_get(api_url)
     # Both api_url forms above are single-release endpoints, never a list.
-    assert isinstance(release, dict)  # noqa: S101  # nosec B101
+    assert isinstance(release, dict)  # noqa: S101
 
     resolved_date = str(release.get("tag_name", date or "latest"))
     assets: list[dict[str, object]] = release.get("assets", [])  # type: ignore[assignment]
@@ -140,7 +140,7 @@ def _install_python(
     python_tarball = _resolve_python_tarball(resolved, python_cache, arch)
     _log.info("Extracting Python...")
     with tarfile.open(python_tarball) as tar:
-        tar.extractall(appdir)  # noqa: S202  # nosec B202
+        tar.extractall(appdir)  # noqa: S202
     _verify_installed_python_version(resolved, appdir)
 
 
@@ -245,7 +245,7 @@ def _resolve_python_tarball(
 
 def _pip_version(python_bin: Path) -> tuple[int, int]:
     """Return the (major, minor) version of pip installed for *python_bin*."""
-    result = subprocess.run(  # noqa: S603  # nosec B603
+    result = subprocess.run(  # noqa: S603
         [str(python_bin), "-m", "pip", "--version"],
         capture_output=True,
         text=True,

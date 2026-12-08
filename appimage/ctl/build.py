@@ -5,7 +5,7 @@ import logging
 import os
 import platform
 import shutil
-import subprocess  # nosec B404
+import subprocess
 import tempfile
 from pathlib import Path
 from typing import Final
@@ -126,7 +126,7 @@ def build(config: BuildConfig, project_root: Path) -> None:
         # or mksquashfs formatting the current wall-clock time rather than
         # just clamping to the epoch - pinning the timezone here too closes
         # that off rather than trusting it doesn't happen.
-        subprocess.run(  # noqa: S603  # nosec B603
+        subprocess.run(  # noqa: S603
             cmd,
             cwd=dist_dir,
             env={

@@ -589,8 +589,7 @@ def _resolve_app(config: BuildConfig, project: dict[str, object]) -> tuple[str, 
     if project_name := project.get("name"):
         return str(project_name), "[project] name"
     msg = (
-        "Cannot determine app name: set 'app' in [tool.appimage] "
-        "or 'name' in [project]"
+        "Cannot determine app name: set 'app' in [tool.appimage] or 'name' in [project]"
     )
     raise ValueError(msg)
 

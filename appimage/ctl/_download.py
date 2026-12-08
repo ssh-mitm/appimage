@@ -26,7 +26,7 @@ def _download(url: str, dest: Path) -> None:
 
     """
     _log.info("Downloading %s", dest.name)
-    with urllib.request.urlopen(url) as resp:  # noqa: S310  # nosec B310
+    with urllib.request.urlopen(url) as resp:  # noqa: S310
         dest.write_bytes(resp.read())
 
 
@@ -46,7 +46,7 @@ def _github_api_get(url: str) -> dict[str, object] | list[dict[str, object]]:
             "X-GitHub-Api-Version": "2022-11-28",
         },
     )
-    with urllib.request.urlopen(req) as resp:  # noqa: S310  # nosec B310
+    with urllib.request.urlopen(req) as resp:  # noqa: S310
         data: dict[str, object] | list[dict[str, object]] = json.loads(resp.read())
     return data
 
@@ -115,7 +115,7 @@ def _fetch_latest_versioned_release_asset_digest(
     """
     releases = _github_api_get(_GITHUB_RELEASES_API.format(repo=repo))
     # /releases always returns a list, never a single object.
-    assert isinstance(releases, list)  # noqa: S101  # nosec B101
+    assert isinstance(releases, list)  # noqa: S101
     candidates = [
         r
         for r in releases

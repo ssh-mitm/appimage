@@ -2,7 +2,7 @@
 """Resolving, downloading, and verifying appimagetool and the AppImage runtime stub."""
 
 import logging
-import subprocess  # nosec B404
+import subprocess
 from pathlib import Path
 from typing import Final
 
@@ -86,7 +86,7 @@ _RUNTIME_ASSET: Final = "runtime-{arch}"
 
 def _appimagetool_version_string(tool: Path) -> str:
     """Return appimagetool's own ``--version`` banner as a human-readable label."""
-    result = subprocess.run(  # noqa: S603  # nosec B603
+    result = subprocess.run(  # noqa: S603
         [str(tool), "--version"],
         capture_output=True,
         text=True,
