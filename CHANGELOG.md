@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.1] - 2026-12-08
+
 ### Changed
 
 - Development lint checks: `ruff format` replaces black, and ruff's flake8 and bandit rules replace flake8 and bandit (mypy stays); pylint now runs only the checks ruff and mypy do not cover (`abstract-method`, `assignment-from-none`, `consider-using-with`, `cyclic-import`, `dangerous-default-value`, `duplicate-code`, `invalid-name`, `too-many-ancestors`, `unsubscriptable-object`)
@@ -218,7 +220,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Initial release on pypi.org
 
-[Unreleased]: https://github.com/ssh-mitm/appimage/compare/4.1.0...main
+[Unreleased]: https://github.com/ssh-mitm/appimage/compare/4.1.1...main
+[4.1.1]: https://github.com/ssh-mitm/appimage/compare/4.1.0...4.1.1
 [4.1.0]: https://github.com/ssh-mitm/appimage/compare/4.0.1...4.1.0
 [4.0.1]: https://github.com/ssh-mitm/appimage/compare/4.0.0...4.0.1
 [4.0.0]: https://github.com/ssh-mitm/appimage/compare/3.0.1...4.0.0
