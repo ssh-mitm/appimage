@@ -100,21 +100,22 @@ strict = true
 install_types = true
 non_interactive = true
 
-[tool.pylint]
-disable = [
-    "line-too-long",
-    "too-many-instance-attributes",
+# ruff (select = ALL) and mypy (strict) already cover what pylint checks, so
+# pylint only runs the checks nothing else has: the ones that need to follow
+# values and imports across modules.
+[tool.pylint."messages control"]
+disable = ["all"]
+enable = [
+    "abstract-method",
+    "assignment-from-none",
+    "consider-using-with",
+    "cyclic-import",
+    "dangerous-default-value",
+    "duplicate-code",
+    "invalid-name",
+    "too-many-ancestors",
+    "unsubscriptable-object",
 ]
-
-[tool.pylint.design]
-max-args = 7
-max-positional-arguments = 7
-max-locals = 32
-max-statements = 60
-max-module-lines = 1000
-
-[tool.pylint.MASTER]
-load-plugins = "pylint.extensions.docparams"
 
 [tool.ruff.lint]
 select = ["ALL"]

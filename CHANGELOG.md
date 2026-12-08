@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Development lint checks: `ruff format` replaces black, and ruff's flake8 and bandit rules replace flake8 and bandit (pylint and mypy stay)
+- Development lint checks: `ruff format` replaces black, and ruff's flake8 and bandit rules replace flake8 and bandit (mypy stays); pylint now runs only the checks ruff and mypy do not cover (`abstract-method`, `assignment-from-none`, `consider-using-with`, `cyclic-import`, `dangerous-default-value`, `duplicate-code`, `invalid-name`, `too-many-ancestors`, `unsubscriptable-object`)
 
 ### Security
 
