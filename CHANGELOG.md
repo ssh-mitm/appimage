@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- GitHub API lookups (appimagetool, runtime file, python-build-standalone) send `GITHUB_TOKEN` (or `GH_TOKEN`) when set - to `api.github.com` only, never to a redirect target - so shared CI runners no longer fail with `HTTP Error 403: rate limit exceeded` (60 anonymous requests per hour per IP, 5,000 with a token); the CI reproducible-build job passes the workflow token
+
 ## [4.1.1] - 2026-12-08
 
 ### Changed

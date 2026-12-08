@@ -4,6 +4,7 @@
 import hashlib
 import json
 import logging
+import os
 import re
 import urllib.request
 from pathlib import Path
@@ -12,6 +13,7 @@ from typing import Final
 _log: Final = logging.getLogger(__name__)
 
 _GITHUB_RELEASES_API: Final = "https://api.github.com/repos/{repo}/releases"
+_GITHUB_API_PREFIX: Final = "https://api.github.com/"
 
 
 def _download(url: str, dest: Path) -> None:
@@ -38,6 +40,13 @@ def _github_api_get(url: str) -> dict[str, object] | list[dict[str, object]]:
     ``_python``) so the request headers only need to be right in one place.
     A single-release endpoint returns a JSON object; a list endpoint (e.g.
     ``/releases``) returns a JSON array - callers know which they asked for.
+
+    Anonymous requests count against the limit of the caller's IP address
+    (60 per hour), which shared CI runners regularly exhaust. If
+    ``GITHUB_TOKEN`` (or ``GH_TOKEN``, the ``gh`` CLI's name) is set, it is
+    sent to ``api.github.com`` - and only there - which raises the limit
+    to the token's own. It only authenticates the lookup; the downloaded
+    files and their pinned hashes are unaffected.
     """
     req = urllib.request.Request(  # noqa: S310
         url,
@@ -46,6 +55,11 @@ def _github_api_get(url: str) -> dict[str, object] | list[dict[str, object]]:
             "X-GitHub-Api-Version": "2022-11-28",
         },
     )
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token and url.startswith(_GITHUB_API_PREFIX):
+        # An *unredirected* header is not copied onto a redirect, so the
+        # token can never follow one to another host.
+        req.add_unredirected_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(req) as resp:  # noqa: S310
         data: dict[str, object] | list[dict[str, object]] = json.loads(resp.read())
     return data
