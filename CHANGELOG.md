@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Development lint checks: `ruff format` replaces black, and ruff's flake8 and bandit rules replace flake8 and bandit (mypy stays); pylint now runs only the checks ruff and mypy do not cover (`abstract-method`, `assignment-from-none`, `consider-using-with`, `cyclic-import`, `dangerous-default-value`, `duplicate-code`, `invalid-name`, `too-many-ancestors`, `unsubscriptable-object`)
 
+### Fixed
+
+- Build-configuration options given before the command (`python -m appimage.ctl --python 3.15 build`) were silently ignored - `argparse` lets a subcommand's default overwrite a value given before the subcommand - including `--require-pylock`, `--verify-downloads` and `--reproducible`. They now belong to the commands only, and an option before the command is an error that says where it goes
+
 ### Security
 
 - GitHub Actions dependencies are locked in `.github/workflows/actions.lock` (`gh actions-lock`)

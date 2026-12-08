@@ -7,7 +7,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-from typing import Final
+from typing import TYPE_CHECKING, Final
 
 from appimage.ctl import (
     BuildConfig,
@@ -19,6 +19,9 @@ from appimage.ctl import (
     update_tools,
     write_config,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 def _add_common_arguments(parser: argparse.ArgumentParser) -> None:
@@ -241,8 +244,19 @@ def _add_uploaded_prior_to_argument(parser: argparse.ArgumentParser) -> None:
     )
 
 
-def _parse_args() -> argparse.Namespace:
+def _parse_args(argv: "Sequence[str] | None" = None) -> argparse.Namespace:
     """Parse command line arguments.
+
+    The build-configuration options belong to the commands, not to the
+    program: ``python -m appimage.ctl build --python 3.12``. Defining them on
+    both the program and its commands (the same ``dest`` in two parsers) makes
+    ``argparse`` let the command's default overwrite a value given before the
+    command, so such an option was silently ignored.
+
+    Parameters
+    ----------
+    argv
+        Arguments to parse; defaults to ``sys.argv[1:]``.
 
     Returns
     -------
@@ -258,8 +272,11 @@ def _parse_args() -> argparse.Namespace:
 
     parser = argparse.ArgumentParser(
         prog="python -m appimage.ctl",
-        description="Build a Python application as a self-contained AppImage.",
-        parents=[common],
+        description=(
+            "Build a Python application as a self-contained AppImage. "
+            "Options go after the command, e.g. 'build --python 3.12'; "
+            "'COMMAND --help' lists them."
+        ),
     )
     subparsers = parser.add_subparsers(
         dest="command",
@@ -329,7 +346,19 @@ def _parse_args() -> argparse.Namespace:
             "metadata untouched."
         ),
     )
-    return parser.parse_args()
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    if (
+        arguments
+        and arguments[0].startswith("-")
+        and arguments[0] not in {"-h", "--help"}
+    ):
+        # Without this, argparse reports the option's *value* as an invalid
+        # command, which hides what is actually wrong.
+        parser.error(
+            f"{arguments[0]} must come after the command, "
+            f"e.g. 'build {arguments[0]} ...'",
+        )
+    return parser.parse_args(arguments)
 
 
 _CLI_OVERRIDE_FIELDS: Final = (

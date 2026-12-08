@@ -12,6 +12,11 @@ not necessarily the one you're actually working in.
 `COMMAND` is required - `check`, `build`, `init`, `lock`, `enable-reproducible`,
 `build-appdir`, and `update-tools` are each a distinct, mutually exclusive action.
 
+Options go **after** the command (`build --python 3.15`). An option in front of it
+(`--python 3.15 build`) is an error: it used to be silently ignored, because
+`argparse` lets a subcommand's default overwrite a value given before the
+subcommand.
+
 ## Commands
 
 | Command | Description |
