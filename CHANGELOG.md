@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Build-configuration options given before the command (`python -m appimage.ctl --python 3.15 build`) were silently ignored - `argparse` lets a subcommand's default overwrite a value given before the subcommand - including `--require-pylock`, `--verify-downloads` and `--reproducible`. They now belong to the commands only, and an option before the command is an error that says where it goes
+- Build-configuration options given before the command (`python -m appimage.ctl --python 3.15 build`) are no longer silently dropped, including `--require-pylock`, `--verify-downloads` and `--reproducible`. They were a leftover of the pre-3.0 flat CLI (kept so that `ctl --python 3.11` without a command still built) and have had no effect since 4.0.0 made the command mandatory: `argparse` lets a subcommand's default overwrite a value given before it. The options now belong to the commands only, and one in front of the command is an error that says where it goes
 
 ### Security
 
